@@ -39,7 +39,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---- topo */
 .topo{position:fixed;inset:0 0 auto;height:var(--topo);z-index:20;display:flex;align-items:center;padding:0 var(--lado)}
-.topo::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(10,9,8,.95);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background .25s,opacity .3s}
+.topo::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(10,9,8,.98);transition:background .25s,opacity .3s}
 .no-inicio .topo::before{opacity:0}
 .marca{display:flex;align-items:center;gap:11px;text-decoration:none;font:600 15px/1 Cinzel,Georgia,serif;letter-spacing:.04em;margin-right:auto;white-space:nowrap}
 .topo .marca{gap:clamp(9px,.9vw,13px);font-size:clamp(29px,4.9svh,44px);letter-spacing:.01em}
@@ -61,20 +61,19 @@ h1{font-size:clamp(28px,min(3.9vw,7.4svh),60px);line-height:1.1}
 .frentes{position:absolute;left:var(--lado);right:var(--lado);bottom:calc(var(--vao)*2.6);display:grid;grid-template-columns:repeat(4,1fr);gap:24px;font-size:13px;line-height:1.5;color:#B9AE9B}
 .frentes b{display:block;color:var(--marfim);font-weight:600}
 
-/* ---- 2. números: ao passar o mouse o cartão inclina, a luz segue o cursor, as curvas da logo entram e o número reconta */
+/* ---- 2. números: ao passar o mouse o cartão inclina, a luz segue o cursor e as curvas da logo entram */
 #numeros{display:flex;flex-direction:column;justify-content:center;gap:calc(var(--vao)*2.4)}
 #numeros h2{text-align:center}
 .numeros{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;perspective:1300px}
 .numeros div{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;height:min(38svh,310px);padding:clamp(16px,1.9vw,28px);border-radius:var(--raio);color:#171006;background:linear-gradient(145deg,#F0D491,#D6AC59 52%,#BC8B3B)}
 .numeros div::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,250,232,.85),transparent 70%);opacity:0;transition:opacity .4s}
 .numeros div::after{content:"";position:absolute;z-index:-1;left:-12%;right:-12%;top:33%;height:44%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='225 340 590 285' fill='%237A4F14'%3E%3Cpath d='M230 449C309 364 409 357 509 366L559 375C667 395 745 408 810 346C791 496 594 447 559 441L509 430C400 409 325 411 230 449Z'/%3E%3Cpath d='M306 607C352 539 449 536 509 542L559 550C645 564 711 567 769 518C746 633 608 618 559 611L509 600C431 580 372 573 306 607Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;opacity:.26;clip-path:inset(0 100% 0 0);transition:clip-path .8s var(--ease)}
-.numeros dd{font-size:clamp(26px,min(3vw,6.2svh),46px);font-weight:500;letter-spacing:-.035em;line-height:1;white-space:nowrap;transform-origin:0 0;transition:scale .5s var(--ease)}
+.numeros dd{font-size:clamp(26px,min(3vw,6.2svh),46px);font-weight:500;letter-spacing:-.035em;line-height:1;white-space:nowrap}
 .numeros b{font-weight:500}
 .numeros dt{order:2;color:#3B2A0E;font-size:clamp(13px,1.05vw,15px);line-height:1.5;text-wrap:pretty}
 .numeros .ativo{z-index:1;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-10px) scale(1.03);box-shadow:0 26px 50px -18px rgba(122,79,20,.55)}
 .numeros .ativo::before{opacity:1}
 .numeros .ativo::after{clip-path:inset(0)}
-.numeros .ativo dd{scale:1.12}
 
 /* ---- 3. empresas */
 #empresas{display:flex;flex-direction:column;justify-content:center;gap:calc(var(--vao)*2)}
@@ -111,7 +110,7 @@ h1{font-size:clamp(28px,min(3.9vw,7.4svh),60px);line-height:1.1}
 .metade::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(transparent 16%,var(--cartao) 62%)}
 .metade:hover img{scale:1}
 /* Orbi do Cáliber OS */
-.orbi{position:absolute;z-index:-2;left:50%;top:-1%;height:74%;aspect-ratio:1;translate:-50% 0;visibility:hidden;filter:drop-shadow(0 0 14px rgba(255,248,232,.16))}
+.orbi{position:absolute;z-index:-2;left:50%;top:-1%;height:74%;aspect-ratio:1;translate:-50% 0;visibility:hidden}
 .com-orbi{background:radial-gradient(70% 60% at 50% 34%,#26231d,#0D0C0A 72%)}
 .com-orbi .orbi{visibility:visible}
 .com-orbi>img{display:none}
@@ -146,13 +145,14 @@ h1{font-size:clamp(28px,min(3.9vw,7.4svh),60px);line-height:1.1}
 .banner{position:relative;height:100%;max-height:820px;overflow:hidden;border-radius:calc(var(--raio)*1.2);display:grid;grid-template-columns:min(40%,560px) 1fr;align-items:center;background:#0C0804;isolation:isolate}
 .banner::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#0C0804 24%,rgba(12,8,4,.55) 46%,rgba(12,8,4,.2) 70%,rgba(12,8,4,.72)),radial-gradient(34% 62% at 58% 46%,rgba(232,170,70,.55),transparent),linear-gradient(transparent 62%,rgba(12,8,4,.9))}
 .mural{position:absolute;z-index:-2;right:-3%;top:-16%;height:132%;width:66%;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;rotate:-7deg;opacity:.82}
+.mural{will-change:transform;contain:paint}
 .mural div{display:flex;flex-direction:column;gap:14px;animation:subir 46s linear infinite;animation-play-state:paused}
 .mural div:nth-child(2){animation-direction:reverse;animation-duration:58s}
 .on .mural div{animation-play-state:running}
 .mural img{display:block;width:100%;height:auto;border-radius:14px}
 @keyframes subir{to{transform:translateY(calc(-50% - 7px))}}
-.ondas{position:absolute;z-index:0;left:31%;width:64%;bottom:9%;fill:url(#onda);filter:drop-shadow(0 0 34px rgba(217,160,70,.45))}
-.busto{position:absolute;z-index:1;height:97%;width:auto;bottom:0;left:60%;margin-left:calc(min(37svh,314px)*-1);filter:drop-shadow(0 0 46px rgba(224,160,66,.38))}
+.ondas{position:absolute;z-index:0;left:31%;width:64%;bottom:9%;fill:url(#onda);will-change:transform}
+.busto{position:absolute;z-index:1;height:97%;width:auto;bottom:0;left:60%;margin-left:calc(min(37svh,314px)*-1);will-change:transform}
 .fundador{display:grid;gap:calc(var(--vao)*1.2);padding-left:clamp(22px,4.6vw,76px);z-index:2;color:var(--marfim)}
 .fundador h2{font-size:clamp(34px,min(6vw,11.5svh),96px);line-height:.98;letter-spacing:-.04em}
 .fundador h2 span+span{color:#E4BC6C}
@@ -185,7 +185,7 @@ h1{font-size:clamp(28px,min(3.9vw,7.4svh),60px);line-height:1.1}
 #plataforma .metade .lema{color:var(--marfim)}
 /* o topo acompanha a tela atual */
 .topo .marca,.topo nav a,.abre-menu{transition:color .25s}
-.topo-claro .topo::before{background:rgba(255,255,255,.96)}
+.topo-claro .topo::before{background:rgba(255,255,255,.98)}
 .topo-claro .topo .marca{color:#17130C}
 .topo-claro .topo nav a{color:#5F584C}
 .topo-claro .topo nav a:hover{color:#17130C}

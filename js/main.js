@@ -23,28 +23,46 @@
   const links = $$('#menu a');
 
   // ---- cor do topo, conforme a seção que está atrás dele
+  let pontosY = [], ultimo = '';
+  const medirTelas = () => { pontosY = telas.map(t => t.offsetTop); ultimo = ''; topo(); };
+  const naAltura = y => { let i = pontosY.length - 1; while (i > 0 && pontosY[i] > y) i--; return telas[i]; };
   const topo = () => {
-    const sob = telas.findLast(t => t.offsetTop <= scrollY + 40) || telas[0];
+    const sob = naAltura(scrollY + 40), vista = naAltura(scrollY + innerHeight * .45), inicio = scrollY < 30;
+    const chave = sob.id + vista.id + inicio;
+    if (chave === ultimo) return;
+    ultimo = chave;
     raiz.classList.toggle('topo-claro', sob.classList.contains('clara'));
-    raiz.classList.toggle('no-inicio', scrollY < 30);
-    const vista = telas.findLast(t => t.offsetTop <= scrollY + innerHeight * .45) || telas[0];
+    raiz.classList.toggle('no-inicio', inicio);
     links.forEach(a => a.classList.toggle('aqui', a.hash === '#' + vista.id));
   };
   addEventListener('scroll', topo, { passive: true });
-  addEventListener('resize', topo);
-  topo();
+  addEventListener('resize', medirTelas);
+  addEventListener('load', medirTelas);
+  medirTelas();
 
-  // ---- contagem dos números
-  const contar = (el, dura = 1500) => {
-    const fim = +(el.dataset.fim ??= el.textContent), inicio = performance.now(), vez = el.vez = {};
+  // ---- rolagem com inércia leve no mouse e no trackpad: segue livre, só amacia a chegada
+  if (!calmo && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    let alvo = 0, pos = 0, antes = 0, rodando = false;
     const passo = t => {
-      if (el.vez !== vez) return;
-      const k = Math.min(1, (t - inicio) / dura);
-      el.textContent = Math.round(fim * (1 - (1 - k) ** 4));
-      if (k < 1) requestAnimationFrame(passo);
+      const dt = Math.min(.05, (t - antes) / 1000); antes = t;
+      pos += (alvo - pos) * (1 - Math.exp(-dt * 9));
+      if (Math.abs(alvo - pos) < .4) { pos = alvo; rodando = false; }
+      scrollTo({ top: pos, behavior: 'instant' });
+      if (rodando) requestAnimationFrame(passo);
     };
-    requestAnimationFrame(passo);
-  };
+    const parar = () => { rodando = false; };
+    addEventListener('wheel', e => {
+      if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || raiz.classList.contains('menu-aberto')) return;
+      e.preventDefault();
+      if (!rodando) { pos = alvo = scrollY; antes = performance.now(); }
+      const passoLinha = e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? innerHeight : 1;
+      alvo = Math.max(0, Math.min(raiz.scrollHeight - innerHeight, alvo + e.deltaY * passoLinha));
+      if (!rodando) { rodando = true; requestAnimationFrame(passo); }
+    }, { passive: false });
+    // teclado, barra de rolagem e links do menu assumem o controle
+    addEventListener('keydown', parar);
+    addEventListener('pointerdown', parar);
+  }
 
   // ---- vídeos: tocam só na tela visível; data-volta marca onde o laço recomeça
   $$('video[data-volta]').forEach(v => v.addEventListener('ended', () => {
@@ -57,7 +75,7 @@
     const x = tela.getContext('2d');
     let l, a, vivo = false, px = 0, py = 0, ax = 0, ay = 0;
     const medir = () => {
-      const d = Math.min(devicePixelRatio || 1, 1.5);
+      const d = 1;
       l = tela.clientWidth; a = tela.clientHeight;
       tela.width = l * d; tela.height = a * d;
       x.setTransform(d, 0, 0, d, 0, 0);
@@ -110,7 +128,6 @@
     if (!isIntersecting) return;
     if (target.classList.contains('on')) return;
     target.classList.add('on');
-    if (!calmo) $$('[data-conta]', target).forEach(el => contar(el));
   }), { threshold: .3 });
   telas.forEach(t => observador.observe(t));
 
@@ -200,9 +217,9 @@
     });
   });
 
-  // ---- números: inclinação, luz no cursor e recontagem
+  // ---- números: inclinação e luz no cursor
   $$('.numeros div').forEach(n => {
-    const entrar = () => { n.classList.add('ativo'); if (!calmo) contar($('[data-conta]', n), 800); };
+    const entrar = () => n.classList.add('ativo');
     n.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') entrar(); });
     n.addEventListener('pointermove', e => {
       if (e.pointerType !== 'mouse') return;

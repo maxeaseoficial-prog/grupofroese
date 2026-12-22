@@ -5,7 +5,7 @@
   const g = tela.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true });
   if (!g) return;
   const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const N = innerWidth < 820 ? 44000 : 96000;
+  const N = innerWidth < 820 ? 32000 : 60000;
 
   // quatro cascas quase esféricas, cada uma deslocada e ondulando no seu ritmo:
   // onde uma passa sobre a outra nasce uma borda acesa, como pétalas
@@ -32,7 +32,7 @@
     float solta = step(2.5,c);
     // a casca de fora só aparece em manchas, pontilhada
     float mancha = smoothstep(-.1,.9,o(p*1.7+vec3(t*.1,fase,2.)));
-    a = .016+.46*pow(borda,2.2)+.95*pow(borda,8.);
+    a = .016+.56*pow(borda,2.2)+1.2*pow(borda,8.);
     a *= mix(1.,mancha*1.5,solta)*(.72+.28*sin(r*91.+t*(.5+r)));
     a *= .55+.45*smoothstep(-1.1,1.,n2+n*.6);
     float faisca = step(.992,r);
@@ -71,7 +71,7 @@
   const u = n => g.getUniformLocation(prog, n), ut = u('t'), ud = u('d'), ul = u('l'), um = u('m'), uf = u('f');
 
   const medir = () => {
-    const dpr = Math.min(devicePixelRatio || 1, 2), l = Math.max(1, Math.round(tela.clientWidth * dpr));
+    const dpr = Math.min(devicePixelRatio || 1, 1.5), l = Math.max(1, Math.round(tela.clientWidth * dpr));
     if (tela.width === l) return;
     tela.width = tela.height = l;
     g.viewport(0, 0, l, l);
