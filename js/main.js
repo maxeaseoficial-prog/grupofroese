@@ -6,7 +6,7 @@
   const telas = $$('.tela');
 
   // ordem dos itens que entram em sequência
-  for (const grupo of ['.numeros div', '.paineis article'])
+  for (const grupo of ['.paineis article'])
     $$(grupo).forEach((el, i) => el.style.setProperty('--i', i));
 
   // ---- menu do celular
@@ -215,24 +215,6 @@
       f.style.transition ||= getComputedStyle(f).transition + ', transform 1.1s cubic-bezier(.2,.75,.2,1)';
       f.style.transform = `translateX(${x * f.dataset.prof}px)`;
     });
-  });
-
-  // ---- números: inclinação e luz no cursor
-  $$('.numeros div').forEach(n => {
-    const entrar = () => n.classList.add('ativo');
-    n.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') entrar(); });
-    n.addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse') return;
-      const r = n.parentElement.getBoundingClientRect(), l = n.offsetLeft - n.parentElement.offsetLeft, a = n.offsetTop - n.parentElement.offsetTop;
-      const x = e.clientX - r.left - l, y = e.clientY - r.top - a;
-      n.style.setProperty('--mx', x + 'px'); n.style.setProperty('--my', y + 'px');
-      if (calmo) return;
-      n.style.setProperty('--ry', (x / n.offsetWidth - .5) * 16 + 'deg');
-      n.style.setProperty('--rx', (.5 - y / n.offsetHeight) * 14 + 'deg');
-    });
-    n.addEventListener('pointerleave', () => n.classList.remove('ativo'));
-    // no toque: um tique faz o efeito e volta
-    n.addEventListener('click', () => { if (n.classList.contains('ativo')) return; entrar(); setTimeout(() => n.classList.remove('ativo'), 1300); });
   });
 
   // ---- painéis das empresas
