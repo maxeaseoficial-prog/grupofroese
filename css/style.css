@@ -61,7 +61,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .curvas{position:absolute;inset:0;width:100%;height:100%;opacity:.7}
 /* Leonardo à direita e a logo ao lado dele: a posição da logo é calculada a partir da largura da foto */
 #inicio{--borda:max(calc(var(--lado)*.6),calc(50vw - 830px));--lider:min(31.5vw,550px,calc((100svh - var(--faixa-num) - var(--topo))*.81));--logo:min(30vw,56svh,440px)}
-.lider{position:absolute;right:var(--borda);bottom:0;width:var(--lider);height:auto}
+.lider{position:absolute;right:var(--borda);bottom:-16px;width:var(--lider);height:auto;transform-origin:50% 100%;will-change:transform;animation:balanco 6s ease-in-out infinite alternate}
+@keyframes balanco{from{translate:-10px 0;scale:1}to{translate:10px 0;scale:1.035}}
 .logo3d{position:absolute;height:var(--logo);aspect-ratio:1;right:calc(var(--borda) + var(--lider) - var(--logo)*.23);top:54%;translate:0 -50%;mix-blend-mode:screen;-webkit-mask:radial-gradient(closest-side,#000 74%,transparent);mask:radial-gradient(closest-side,#000 74%,transparent)}
 .logo3d video{width:100%;height:100%;display:block}
 .abertura{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:calc(var(--vao)*1.3)}

@@ -107,13 +107,15 @@
     return { tela, ligar(v) { if (calmo || v === vivo) return; vivo = v; if (v) requestAnimationFrame(quadro); } };
   });
 
-  // ---- a logo 3D acompanha o cursor de leve
-  const logo = $('.logo3d video');
+  // ---- a logo 3D e o Leonardo acompanham o cursor, em sentidos opostos para dar profundidade
+  const logo = $('.logo3d video'), lider = $('.lider');
   if (!calmo && matchMedia('(hover:hover)').matches) {
+    lider.style.transition = 'transform 1.2s cubic-bezier(.2,.75,.2,1)';
     logo.style.transition = 'transform .9s cubic-bezier(.2,.75,.2,1)';
     $('#inicio').addEventListener('pointermove', e => {
       const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
       logo.style.transform = `perspective(1200px) rotateY(${x * 10}deg) rotateX(${-y * 8}deg) translate(${x * 18}px,${y * 14}px)`;
+      lider.style.transform = `perspective(1400px) translate(${x * -34}px,${y * -14}px) rotateY(${x * -7}deg)`;
     });
   }
 
