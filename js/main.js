@@ -6,7 +6,7 @@
   const telas = $$('.tela');
 
   // ordem dos itens que entram em sequência
-  for (const grupo of ['.numeros div', '.paineis article', '.contatos a'])
+  for (const grupo of ['.numeros div', '.paineis article'])
     $$(grupo).forEach((el, i) => el.style.setProperty('--i', i));
 
   // ---- menu do celular
