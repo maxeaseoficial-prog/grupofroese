@@ -9,6 +9,16 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>
+  // o site sempre abre na hero: ignora a posição guardada pelo navegador e o #seção do endereço
+  history.scrollRestoration = 'manual';
+  (function () {
+    var limpar = function () { if (location.hash) history.replaceState(null, '', location.pathname + location.search); };
+    if (location.hash) addEventListener('load', function () { scrollTo({ top: 0, behavior: 'instant' }); }, { once: true });
+    limpar();
+    addEventListener('hashchange', limpar);
+  })();
+</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Manrope:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <script>document.documentElement.classList.add('js')</script>
