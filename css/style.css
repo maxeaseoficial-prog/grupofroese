@@ -1,5 +1,5 @@
 /* Grupo Froese
-   Regra principal: cada .tela ocupa exatamente a altura do aparelho.
+   Regra principal: cada .tela tem a altura do aparelho, com rolagem livre entre elas.
    Por isso letras e espaços usam a menor medida entre largura e altura.
    O conteúdo nunca passa de 1240px de largura, para sobrar respiro. */
 
@@ -15,8 +15,7 @@
   --ease:cubic-bezier(.2,.75,.2,1);
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-snap-type:y mandatory;scroll-behavior:smooth;background:var(--preto)}
-html.guiado{scroll-snap-type:none;scroll-behavior:auto}
+html{scroll-behavior:smooth;background:var(--preto)}
 body{margin:0;background:var(--preto);color:var(--marfim);font:400 var(--texto)/1.6 Manrope,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
 ul{list-style:none}
@@ -29,7 +28,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pular{position:fixed;left:16px;top:-60px;z-index:30;background:var(--ouro);color:#000;padding:12px 18px}
 .pular:focus{top:12px}
 
-.tela{position:relative;height:100vh;height:100dvh;overflow:clip;scroll-snap-align:start;scroll-snap-stop:always;padding:var(--topo) var(--lado) calc(var(--vao)*2);isolation:isolate}
+.tela{position:relative;height:100vh;height:100svh;overflow:clip;padding:var(--topo) var(--lado) calc(var(--vao)*2);isolation:isolate}
 
 /* botão em pílula com seta */
 .botao{display:inline-flex;align-items:center;gap:14px;min-height:46px;padding:5px 5px 5px 22px;border-radius:99px;background:var(--marfim);color:#15100a;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
@@ -40,7 +39,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---- topo */
 .topo{position:fixed;inset:0 0 auto;height:var(--topo);z-index:20;display:flex;align-items:center;padding:0 var(--lado)}
-.topo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(10,9,8,.92) 35%,rgba(10,9,8,0))}
+.topo::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(10,9,8,.95);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background .25s,opacity .3s}
+.no-inicio .topo::before{opacity:0}
 .marca{display:flex;align-items:center;gap:11px;text-decoration:none;font:600 15px/1 Cinzel,Georgia,serif;letter-spacing:.04em;margin-right:auto;white-space:nowrap}
 .topo .marca{gap:clamp(9px,.9vw,13px);font-size:clamp(29px,4.9svh,44px);letter-spacing:.01em}
 .topo .marca img{height:clamp(44px,7.5svh,68px);width:auto}
@@ -49,7 +49,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .topo nav a:hover{color:var(--marfim)}
 .topo nav a.aqui{color:var(--ouro)}
 .abre-menu{display:none;min-height:44px;padding:0 4px;color:var(--ouro);font-weight:500;font-size:15px}
-.progresso{position:absolute;left:0;top:0;height:2px;width:100%;background:var(--ouro);transform-origin:left;scale:var(--p,0) 1}
 
 /* ---- 1. início */
 .palco{position:absolute;z-index:-1;inset:0 0 calc(var(--vao)*.8);border-radius:0 0 calc(var(--raio)*1.6) calc(var(--raio)*1.6);overflow:hidden;background:radial-gradient(60% 80% at 74% 46%,#5A3A10,#2B1B08 46%,transparent 78%),#110B05}
@@ -175,7 +174,7 @@ h1{font-size:clamp(28px,min(3.9vw,7.4svh),60px);line-height:1.1}
 #plataforma .metade .lema{color:var(--marfim)}
 /* o topo acompanha a tela atual */
 .topo .marca,.topo nav a,.abre-menu{transition:color .25s}
-.topo-claro .topo::before{background:linear-gradient(rgba(255,255,255,.94) 35%,rgba(255,255,255,0))}
+.topo-claro .topo::before{background:rgba(255,255,255,.96)}
 .topo-claro .topo .marca{color:#17130C}
 .topo-claro .topo nav a{color:#5F584C}
 .topo-claro .topo nav a:hover{color:#17130C}
@@ -211,7 +210,7 @@ h1{font-size:clamp(28px,min(3.9vw,7.4svh),60px);line-height:1.1}
 @media(max-width:900px){
   .abre-menu{display:block;z-index:2}
   .topo .marca{z-index:2}
-  .topo nav{position:fixed;inset:0;height:100vh;height:100dvh;flex-direction:column;justify-content:center;gap:0;padding:var(--topo) var(--lado);background:var(--preto);visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s}
+  .topo nav{position:fixed;inset:0;height:100vh;height:100svh;flex-direction:column;justify-content:center;gap:0;padding:var(--topo) var(--lado);background:var(--preto);visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s}
   .topo nav a,.topo-claro .topo nav a{font-size:clamp(20px,3.6svh,28px);font-weight:500;color:var(--marfim);padding:1.6svh 0;border-top:1px solid var(--fio)}
   .menu-aberto .topo nav{visibility:visible;opacity:1}
 }
@@ -301,7 +300,6 @@ h1{font-size:clamp(28px,min(3.9vw,7.4svh),60px);line-height:1.1}
 }
 /* celular deitado: não há altura para encaixar, então a página rola livre */
 @media(max-height:460px) and (orientation:landscape){
-  html{scroll-snap-type:none}
   .tela{height:auto;min-height:100vh}
   .abertura{min-height:calc(100vh - var(--topo) - var(--vao)*2)}
   .frentes{display:none}

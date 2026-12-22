@@ -20,77 +20,19 @@
   $$('#menu a').forEach(a => a.addEventListener('click', () => menu(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
 
-  // ---- deslize entre as telas (computador): um gesto leva à tela seguinte, com partida e parada suaves.
-  // No celular o encaixe continua sendo o do próprio aparelho, que já é suave ao toque.
-  let indo = false;
-  const guiado = !calmo && matchMedia('(hover:hover) and (pointer:fine) and (min-height:461px)').matches;
-  const atual = () => telas.reduce((m, t, i) => Math.abs(t.offsetTop - scrollY) < Math.abs(telas[m].offsetTop - scrollY) ? i : m, 0);
-  const irPara = i => {
-    const alvo = telas[Math.max(0, Math.min(telas.length - 1, i))];
-    const de = scrollY, d = alvo.offsetTop - de;
-    if (indo || Math.abs(d) < 1) return;
-    indo = true;
-    const dura = Math.min(1500, 850 + Math.abs(d) / innerHeight * 130);
-    let inicio;
-    const passo = t => {
-      inicio ??= t;
-      const k = Math.min(1, (t - inicio) / dura);
-      // curva seno suavizada: sem tranco no começo nem no fim
-      const s = k * k * k * (k * (k * 6 - 15) + 10), leve = (1 - Math.cos(Math.PI * k)) / 2;
-      scrollTo({ top: de + d * (s * .45 + leve * .55), behavior: 'instant' });
-      if (k < 1) requestAnimationFrame(passo); else indo = false;
-    };
-    requestAnimationFrame(passo);
-  };
-  if (guiado) {
-    raiz.classList.add('guiado');
-    let ultimo = 0, forca = 0;
-    addEventListener('wheel', e => {
-      if (e.ctrlKey) return;
-      e.preventDefault();
-      const v = Math.abs(e.deltaY), agora = e.timeStamp;
-      // o embalo do trackpad segue mandando sinais cada vez mais fracos: só conta um gesto novo
-      const novo = agora - ultimo > 140 || v > forca * 1.6 + 6;
-      ultimo = agora; forca = v;
-      if (!indo && novo && v > 3) irPara(atual() + Math.sign(e.deltaY));
-    }, { passive: false });
-    addEventListener('keydown', e => {
-      if (e.ctrlKey || e.metaKey || e.altKey || raiz.classList.contains('menu-aberto')) return;
-      const naAcao = e.target.closest?.('a,button');
-      const passo = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': naAcao ? 0 : e.shiftKey ? -1 : 1 }[e.key];
-      if (passo) { e.preventDefault(); irPara(atual() + passo); }
-      else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); irPara(e.key === 'Home' ? 0 : telas.length - 1); }
-    });
-    document.addEventListener('click', e => {
-      const i = telas.findIndex(t => '#' + t.id === e.target.closest('a')?.getAttribute('href'));
-      if (i < 0) return;
-      e.preventDefault();
-      history.replaceState(null, '', '#' + telas[i].id);
-      irPara(i);
-    });
-    // barra de rolagem ou Tab podem parar no meio: assenta na tela mais próxima
-    let espera;
-    addEventListener('scroll', () => {
-      clearTimeout(espera);
-      if (!indo) espera = setTimeout(() => irPara(atual()), 260);
-    }, { passive: true });
-    let janela, tela = 0;
-    addEventListener('scroll', () => { if (!janela) tela = atual(); }, { passive: true });
-    addEventListener('resize', () => {
-      clearTimeout(janela);
-      janela = setTimeout(() => { janela = 0; scrollTo({ top: telas[tela].offsetTop, behavior: 'instant' }); }, 120);
-    });
-  }
+  const links = $$('#menu a');
 
-  // ---- linha de progresso e cor do topo, conforme a tela que está atrás dele
-  const progresso = $('.progresso');
-  const avanco = () => {
-    progresso.style.setProperty('--p', scrollY / Math.max(1, raiz.scrollHeight - innerHeight));
-    const sob = telas.findLast(t => t.offsetTop <= scrollY + 36) || telas[0];
+  // ---- cor do topo, conforme a seção que está atrás dele
+  const topo = () => {
+    const sob = telas.findLast(t => t.offsetTop <= scrollY + 40) || telas[0];
     raiz.classList.toggle('topo-claro', sob.classList.contains('clara'));
+    raiz.classList.toggle('no-inicio', scrollY < 30);
+    const vista = telas.findLast(t => t.offsetTop <= scrollY + innerHeight * .45) || telas[0];
+    links.forEach(a => a.classList.toggle('aqui', a.hash === '#' + vista.id));
   };
-  addEventListener('scroll', avanco, { passive: true });
-  avanco();
+  addEventListener('scroll', topo, { passive: true });
+  addEventListener('resize', topo);
+  topo();
 
   // ---- contagem dos números
   const contar = el => {
@@ -139,7 +81,7 @@
         x.stroke();
       }
     };
-    const quadro = t => { if (vivo) { if (!indo) desenhar(t); requestAnimationFrame(quadro); } };
+    const quadro = t => { if (vivo) { desenhar(t); requestAnimationFrame(quadro); } };
     medir(); desenhar(0);
     addEventListener('resize', () => { medir(); desenhar(performance.now()); });
     addEventListener('pointermove', e => { ax = e.clientX / innerWidth - .5; ay = e.clientY / innerHeight - .5; }, { passive: true });
@@ -157,23 +99,14 @@
   }
 
   // ---- entrada de cada tela
-  const links = $$('#menu a');
   const observador = new IntersectionObserver(itens => itens.forEach(({ target, isIntersecting }) => {
     curvas.forEach(c => { if (target.contains(c.tela)) c.ligar(isIntersecting); });
     const v = $('video', target);
     if (v && !calmo) {
       if (!isIntersecting) v.pause();
-      // o vídeo só começa quando a tela assenta, para o deslize ficar leve
-      else setTimeout(function tocar() {
-        if (indo) return setTimeout(tocar, 60);
-        const r = target.getBoundingClientRect();
-        if (Math.abs(r.top) >= innerHeight) return;
-        if (Math.abs(r.top) > innerHeight * .2) return setTimeout(tocar, 80);
-        if (!v.ended) v.play().catch(() => {});
-      }, 0);
+      else if (!v.ended) v.play().catch(() => {});
     }
     if (!isIntersecting) return;
-    links.forEach(a => a.classList.toggle('aqui', a.hash === '#' + target.id));
     if (target.classList.contains('on')) return;
     target.classList.add('on');
     if (!calmo) $$('[data-conta]', target).forEach(contar);
@@ -218,19 +151,17 @@
     const quadro = t => {
       if (!visivel) return;
       const dt = Math.min(.05, (t - antes) / 1000 || 0); antes = t;
-      if (!indo) {
-        montou ||= filme.currentTime > MONTADA;
-        const pronta = filme.ended || filme.currentTime > MONTADA;
-        const ay = mx === null ? Math.sin(t / 1500) * .1 : mx * .42, ax = mx === null ? Math.sin(t / 2100) * .04 : -my * .3;
-        ry += ((pronta || sobre ? ay : 0) - ry) * Math.min(1, dt * 5);
-        rx += ((pronta || sobre ? ax : 0) - rx) * Math.min(1, dt * 5);
-        filme.style.transform = `perspective(${P}px) rotateY(${ry}rad) rotateX(${rx}rad)`;
-        tracar();
-        // abre as peças voltando o vídeo; ao sair, ele segue e monta de novo
-        if (sobre && !filme.seeking && filme.currentTime > ABERTA) {
-          const agora = filme.currentTime;
-          filme.currentTime = Math.max(ABERTA, agora - (agora > MONTADA ? .16 : .012 + (agora - ABERTA) * .07));
-        }
+      montou ||= filme.currentTime > MONTADA;
+      const pronta = filme.ended || filme.currentTime > MONTADA;
+      const ay = mx === null ? Math.sin(t / 1500) * .1 : mx * .42, ax = mx === null ? Math.sin(t / 2100) * .04 : -my * .3;
+      ry += ((pronta || sobre ? ay : 0) - ry) * Math.min(1, dt * 5);
+      rx += ((pronta || sobre ? ax : 0) - rx) * Math.min(1, dt * 5);
+      filme.style.transform = `perspective(${P}px) rotateY(${ry}rad) rotateX(${rx}rad)`;
+      tracar();
+      // abre as peças voltando o vídeo; ao sair, ele segue e monta de novo
+      if (sobre && !filme.seeking && filme.currentTime > ABERTA) {
+        const agora = filme.currentTime;
+        filme.currentTime = Math.max(ABERTA, agora - (agora > MONTADA ? .16 : .012 + (agora - ABERTA) * .07));
       }
       requestAnimationFrame(quadro);
     };
@@ -260,7 +191,7 @@
   }
 
   // ---- colagem do fundador: cada camada se move numa profundidade
-  if (guiado) $('#fundador').addEventListener('pointermove', e => {
+  if (!calmo && matchMedia('(hover:hover)').matches) $('#fundador').addEventListener('pointermove', e => {
     const x = e.clientX / innerWidth - .5;
     $$('[data-prof]').forEach(f => {
       f.style.transition ||= getComputedStyle(f).transition + ', transform 1.1s cubic-bezier(.2,.75,.2,1)';
