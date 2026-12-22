@@ -123,6 +123,10 @@
   new ResizeObserver(ligar).observe(secao);
   document.fonts.ready.then(ligar);
 
+  // ---- números: o cartão sob o cursor fica dourado
+  const numeros = $$('.numeros div');
+  numeros.forEach(n => n.addEventListener('pointerenter', () => numeros.forEach(o => o.classList.toggle('ativo', o === n))));
+
   // ---- painéis das empresas
   const paineis = $$('.paineis article');
   const abrir = alvo => paineis.forEach(p => {

@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Manrope:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -36,26 +36,31 @@
 
 <!-- 1. Início -->
 <section id="inicio" class="tela">
-  <canvas class="curvas" aria-hidden="true"></canvas>
-  <div class="logo3d" aria-hidden="true">
-    <video muted playsinline preload="auto" poster="assets/img/logo.jpg" data-volta="2.4"><source src="assets/video/logo.mp4" type="video/mp4"></video>
-  </div>
-  <div class="abertura">
-    <h1 class="linhas"><span>O grupo por trás </span><span>de mais de 460 </span><span>empresas </span><span>estruturadas</span></h1>
-    <div class="apoio surge">
-      <p>Gestão, tecnologia e formação de empresários. Sede em Cuiabá, atuação nacional.</p>
-      <a class="botao" href="#empresas">Conheça as empresas</a>
+  <div class="palco" aria-hidden="true">
+    <canvas class="curvas"></canvas>
+    <div class="logo3d">
+      <video muted playsinline preload="auto" poster="assets/img/logo.jpg" data-volta="2.4"><source src="assets/video/logo.mp4" type="video/mp4"></video>
     </div>
   </div>
-  <p class="assinatura surge">Holding. Estratégia, gestão e tecnologia</p>
+  <div class="abertura">
+    <h1 class="linhas"><span>O grupo por trás </span><span>de mais de 460 </span><span>empresas estruturadas</span></h1>
+    <p class="surge">Gestão, tecnologia e formação de empresários. Sede em Cuiabá, atuação nacional.</p>
+    <a class="botao surge" href="#empresas">Conheça as empresas<i></i></a>
+  </div>
+  <ul class="frentes surge">
+    <li><b>Cáliber</b>Controladoria estratégica</li>
+    <li><b>Críton</b>Tecnologia de gestão</li>
+    <li><b>Leonardo Froese</b>Formação de empresários</li>
+    <li><b>Instituto Feduk</b>Salas corporativas</li>
+  </ul>
 </section>
 
 <!-- 2. Números -->
 <section id="numeros" class="tela">
-  <h2 class="so-leitor">Grupo Froese em números</h2>
+  <h2 class="linhas"><span>Grupo Froese </span><span>em números</span></h2>
   <dl class="numeros">
     <div><dt>estruturando e assumindo a gestão de empresas</dt><dd><b data-conta>18</b> anos</dd></div>
-    <div><dt>empresas atendidas pela Cáliber</dt><dd><b data-conta>460</b>+</dd></div>
+    <div class="ativo"><dt>empresas atendidas pela Cáliber</dt><dd><b data-conta>460</b>+</dd></div>
     <div><dt>de faturamento por ano, somado, nas empresas que a Cáliber gerencia hoje</dt><dd>R$ <b data-conta>10</b> bi</dd></div>
     <div><dt>com clientes atendidos</dt><dd><b data-conta>10</b> estados</dd></div>
   </dl>
@@ -87,7 +92,7 @@
       <a href="https://www.leonardofroese.com.br" target="_blank" rel="noopener">Conheça Leonardo Froese</a></div>
     </article>
     <article>
-      <img class="inteira" src="assets/img/marca-feduk.jpg" alt="" style="translate:-40% -50%">
+      <div class="fundo feduk"><img src="assets/img/feduk-simbolo.svg" width="1170" height="1326" alt="Logo do Instituto Feduk"></div>
       <button type="button" aria-expanded="false"><strong>Instituto Feduk</strong><span>Salas corporativas</span></button>
       <div class="dentro"><p>Salas para locação na sede do grupo, em Cuiabá. Abriga também o atendimento exclusivo de lentes de contato estéticas, com agenda limitada.</p></div>
     </article>
@@ -101,7 +106,7 @@
     <div>
       <h2 class="linhas"><span>Cáliber OS</span></h2>
       <p class="surge">A plataforma de gestão que sustenta o trabalho da Cáliber dentro das empresas dos clientes. Rotinas, indicadores e acompanhamento em um só lugar.</p>
-      <a class="botao surge" href="https://www.caliberos.com.br" target="_blank" rel="noopener">Conheça o Cáliber OS</a>
+      <a class="botao vazado surge" href="https://www.caliberos.com.br" target="_blank" rel="noopener">Conheça o Cáliber OS<i></i></a>
     </div>
   </div>
   <div class="metade">
@@ -110,7 +115,7 @@
       <h2 class="linhas"><span>Cáliber Educação</span></h2>
       <p class="lema surge">A escola que o empresário nunca teve</p>
       <p class="surge">Duas trilhas: Cáliber Formação de Donos, para o dono da empresa, e Cáliber Formação de Equipes, para líderes e time. O que a Cáliber aplica nas empresas, ensinado para quem quer fazer do mesmo jeito.</p>
-      <a class="botao surge" href="https://www.caliberos.com.br/caliber-educacao" target="_blank" rel="noopener">Conheça a Cáliber Educação</a>
+      <a class="botao vazado surge" href="https://www.caliberos.com.br/caliber-educacao" target="_blank" rel="noopener">Conheça a Cáliber Educação<i></i></a>
     </div>
   </div>
 </section>
@@ -134,8 +139,7 @@
 
 <!-- 6. Fundador -->
 <section id="fundador" class="tela">
-  <canvas class="curvas" aria-hidden="true"></canvas>
-  <img class="retrato" src="assets/img/leonardo-fundador.jpg" width="1300" height="1950" alt="Leonardo Froese sentado, de terno, olhando para a câmera">
+  <div class="quadro"><img class="retrato" src="assets/img/leonardo-fundador.jpg" width="1300" height="1950" alt="Leonardo Froese sentado, de terno, olhando para a câmera"></div>
   <div class="fundador">
     <h2 class="linhas"><span>Leonardo </span><span>Froese</span></h2>
     <p class="surge">Fundador do Grupo Froese e da Cáliber. Há 20 anos entra em empresas, estrutura a gestão e assume a direção estratégica ao lado do dono.</p>
@@ -144,12 +148,13 @@
 
 <!-- 7. Contato -->
 <section id="contato" class="tela">
-  <canvas class="curvas" aria-hidden="true"></canvas>
+  <div class="caixa">
   <h2 class="linhas"><span>Contato</span></h2>
   <div class="contatos">
     <a href="https://wa.me/5565981598205" target="_blank" rel="noopener"><span>WhatsApp</span><b>65 9 8159-8205</b></a>
     <a href="mailto:contato@calibergestao.com.br"><span>E-mail</span><b>contato@calibergestao.com.br</b></a>
     <a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Senador+Filinto+M%C3%BCller+970+Cuiab%C3%A1+MT" target="_blank" rel="noopener"><span>Sede</span><b>Av. Senador Filinto Müller, 970, Cuiabá, MT</b></a>
+  </div>
   </div>
   <footer>
     <a class="marca" href="#inicio"><img src="assets/img/simbolo.svg" width="24" height="35" alt=""><span>Grupo Froese</span></a>
