@@ -14,7 +14,7 @@
   const menu = aberto => {
     raiz.classList.toggle('menu-aberto', aberto);
     botaoMenu.setAttribute('aria-expanded', aberto);
-    botaoMenu.textContent = aberto ? 'Fechar' : 'Menu';
+    botaoMenu.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
   };
   botaoMenu.onclick = () => menu(!raiz.classList.contains('menu-aberto'));
   $$('#menu a').forEach(a => a.addEventListener('click', () => menu(false)));

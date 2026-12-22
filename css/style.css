@@ -48,7 +48,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .topo nav a{text-decoration:none;font-size:14px;color:var(--areia);padding:12px 0;transition:color .25s}
 .topo nav a:hover{color:var(--marfim)}
 .topo nav a.aqui{color:var(--ouro)}
-.abre-menu{display:none;min-height:44px;padding:0 4px;color:var(--ouro);font-weight:500;font-size:15px}
+.abre-menu{display:none;width:48px;height:48px;margin-right:-11px;padding:0;color:var(--ouro);place-content:center;gap:7px}
+.abre-menu i{display:block;width:26px;height:2px;border-radius:2px;background:currentColor;transition:transform .35s var(--ease),opacity .2s}
+.menu-aberto .abre-menu i:nth-child(1){transform:translateY(9px) rotate(45deg)}
+.menu-aberto .abre-menu i:nth-child(2){opacity:0}
+.menu-aberto .abre-menu i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
 
 /* ---- 1. início */
 .palco{position:absolute;z-index:-1;inset:0 0 calc(var(--vao)*.8);border-radius:0 0 calc(var(--raio)*1.6) calc(var(--raio)*1.6);overflow:hidden;background:radial-gradient(60% 80% at 74% 46%,#5A3A10,#2B1B08 46%,transparent 78%),#110B05}
@@ -191,7 +195,7 @@ h1{font-size:clamp(28px,min(3.9vw,7.4svh),60px);line-height:1.1}
 .topo-claro .topo nav a:hover{color:#17130C}
 .topo-claro .topo nav a.aqui,.topo-claro .abre-menu{color:#8A6218}
 .menu-aberto .topo .marca{color:var(--marfim)}
-.menu-aberto .abre-menu{color:var(--ouro)}
+.menu-aberto .abre-menu,.menu-aberto .topo nav a.aqui{color:var(--ouro)}
 
 /* ---- animações: começam quando a tela recebe .on */
 .linhas span{display:block}
@@ -220,7 +224,7 @@ h1{font-size:clamp(28px,min(3.9vw,7.4svh),60px);line-height:1.1}
 
 /* ---- menu em tela cheia */
 @media(max-width:900px){
-  .abre-menu{display:block;z-index:2}
+  .abre-menu{display:grid;z-index:2}
   .topo .marca{z-index:2}
   .topo nav{position:fixed;inset:0;height:100vh;height:100svh;flex-direction:column;justify-content:center;gap:0;padding:var(--topo) var(--lado);background:var(--preto);visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s}
   .topo nav a,.topo-claro .topo nav a{font-size:clamp(20px,3.6svh,28px);font-weight:500;color:var(--marfim);padding:1.6svh 0;border-top:1px solid var(--fio)}
