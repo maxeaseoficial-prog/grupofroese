@@ -6,7 +6,7 @@
 :root{
   color-scheme:dark;
   --preto:#0A0908; --cartao:#151310; --ouro:#D9B263; --marfim:#F4EFE6; --areia:#A8A093; --fio:#2A261F;
-  --topo:clamp(56px,9svh,84px);
+  --topo:clamp(64px,10.4svh,96px);
   --lado:max(clamp(20px,5vw,72px),calc(50vw - 620px));
   --vao:clamp(10px,2.4svh,24px);
   --raio:clamp(18px,2vw,28px);
@@ -42,7 +42,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .topo{position:fixed;inset:0 0 auto;height:var(--topo);z-index:20;display:flex;align-items:center;padding:0 var(--lado)}
 .topo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(10,9,8,.92) 35%,rgba(10,9,8,0))}
 .marca{display:flex;align-items:center;gap:11px;text-decoration:none;font:600 15px/1 Cinzel,Georgia,serif;letter-spacing:.04em;margin-right:auto;white-space:nowrap}
-.topo .marca img{width:22px;height:33px}
+.topo .marca{gap:clamp(9px,.9vw,13px);font-size:clamp(29px,4.9svh,44px);letter-spacing:.01em}
+.topo .marca img{height:clamp(44px,7.5svh,68px);width:auto}
 .topo nav{display:flex;gap:clamp(18px,2.4vw,36px)}
 .topo nav a{text-decoration:none;font-size:14px;color:var(--areia);padding:12px 0;transition:color .25s}
 .topo nav a:hover{color:var(--marfim)}
