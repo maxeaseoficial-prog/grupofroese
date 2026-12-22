@@ -139,7 +139,7 @@ h1{font-size:clamp(28px,min(3.9vw,7.4svh),60px);line-height:1.1}
 .mural img{display:block;width:100%;height:auto;border-radius:14px}
 @keyframes subir{to{transform:translateY(calc(-50% - 7px))}}
 .ondas{position:absolute;z-index:0;left:31%;width:64%;bottom:9%;fill:url(#onda);filter:drop-shadow(0 0 34px rgba(217,160,70,.45))}
-.busto{position:absolute;z-index:1;height:97%;width:auto;bottom:0;left:58%;margin-left:-37svh;filter:drop-shadow(0 0 46px rgba(224,160,66,.38))}
+.busto{position:absolute;z-index:1;height:97%;width:auto;bottom:0;left:60%;margin-left:calc(min(37svh,314px)*-1);filter:drop-shadow(0 0 46px rgba(224,160,66,.38))}
 .fundador{display:grid;gap:calc(var(--vao)*1.2);padding-left:clamp(22px,4.6vw,76px);z-index:2;color:var(--marfim)}
 .fundador h2{font-size:clamp(34px,min(6vw,11.5svh),96px);line-height:.98;letter-spacing:-.04em}
 .fundador h2 span+span{color:#E4BC6C}
