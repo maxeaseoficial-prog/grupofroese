@@ -134,8 +134,8 @@ h1{font-size:clamp(28px,min(3.9vw,7.4svh),60px);line-height:1.1}
 /* ---- 7. contato e rodapé */
 #contato{display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding-top:var(--topo);padding-bottom:calc(var(--vao)*2);background:linear-gradient(#17110A,#0E0B07)}
 .chamada{display:flex;align-items:center;justify-content:space-between;gap:28px;margin:0 calc(var(--lado)*-1);padding:calc(var(--vao)*1.7) var(--lado);background:#0A0806;border-block:1px solid rgba(217,178,99,.35)}
-.botao.cheio{background:linear-gradient(120deg,#EBCB82,#C9994A);min-height:52px;padding-left:26px;font-size:15px}
-.botao.cheio i{background-color:rgba(255,255,255,.4)}
+.botao.cheio{background:#25D366;color:#06210F;min-height:52px;padding-left:26px;font-size:15px}
+.botao.cheio i{background-color:#fff}
 .colunas{display:grid;grid-template-columns:1.25fr 1fr 1.15fr .9fr auto;gap:clamp(20px,3vw,48px);align-content:center}
 .colunas .marca{font-size:21px;line-height:1.12;gap:14px;align-self:start;margin:0}
 .colunas nav{display:grid;align-content:start;justify-items:start;gap:2px}
