@@ -61,15 +61,20 @@ h1{font-size:clamp(28px,min(3.9vw,7.4svh),60px);line-height:1.1}
 .frentes{position:absolute;left:var(--lado);right:var(--lado);bottom:calc(var(--vao)*2.6);display:grid;grid-template-columns:repeat(4,1fr);gap:24px;font-size:13px;line-height:1.5;color:#B9AE9B}
 .frentes b{display:block;color:var(--marfim);font-weight:600}
 
-/* ---- 2. números */
-#numeros{display:flex;flex-direction:column;justify-content:center;gap:calc(var(--vao)*2.2)}
-.numeros{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.numeros div{display:flex;flex-direction:column;justify-content:space-between;height:min(38svh,310px);padding:clamp(16px,1.9vw,28px);border-radius:var(--raio);background:linear-gradient(140deg,#EBCB82,#C0913F) no-repeat 0 100%/100% 0;transition:background-size .6s var(--ease),color .3s}
-.numeros dd{font-size:clamp(26px,min(3vw,6.2svh),46px);font-weight:500;letter-spacing:-.035em;line-height:1;white-space:nowrap}
+/* ---- 2. números: ao passar o mouse o cartão inclina, a luz segue o cursor, as curvas da logo entram e o número reconta */
+#numeros{display:flex;flex-direction:column;justify-content:center;gap:calc(var(--vao)*2.4)}
+#numeros h2{text-align:center}
+.numeros{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;perspective:1300px}
+.numeros div{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;height:min(38svh,310px);padding:clamp(16px,1.9vw,28px);border-radius:var(--raio);color:#171006;background:linear-gradient(145deg,#F0D491,#D6AC59 52%,#BC8B3B)}
+.numeros div::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,250,232,.85),transparent 70%);opacity:0;transition:opacity .4s}
+.numeros div::after{content:"";position:absolute;z-index:-1;left:-12%;right:-12%;top:33%;height:44%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='225 340 590 285' fill='%237A4F14'%3E%3Cpath d='M230 449C309 364 409 357 509 366L559 375C667 395 745 408 810 346C791 496 594 447 559 441L509 430C400 409 325 411 230 449Z'/%3E%3Cpath d='M306 607C352 539 449 536 509 542L559 550C645 564 711 567 769 518C746 633 608 618 559 611L509 600C431 580 372 573 306 607Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;opacity:.26;clip-path:inset(0 100% 0 0);transition:clip-path .8s var(--ease)}
+.numeros dd{font-size:clamp(26px,min(3vw,6.2svh),46px);font-weight:500;letter-spacing:-.035em;line-height:1;white-space:nowrap;transform-origin:0 0;transition:scale .5s var(--ease)}
 .numeros b{font-weight:500}
-.numeros dt{order:2;color:var(--areia);font-size:clamp(13px,1.05vw,15px);line-height:1.5;transition:color .3s;text-wrap:pretty}
-.numeros .ativo{background-size:100% 100%;color:#171006}
-.numeros .ativo dt{color:#3B2A0E}
+.numeros dt{order:2;color:#3B2A0E;font-size:clamp(13px,1.05vw,15px);line-height:1.5;text-wrap:pretty}
+.numeros .ativo{z-index:1;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-10px) scale(1.03);box-shadow:0 26px 50px -18px rgba(122,79,20,.55)}
+.numeros .ativo::before{opacity:1}
+.numeros .ativo::after{clip-path:inset(0)}
+.numeros .ativo dd{scale:1.12}
 
 /* ---- 3. empresas */
 #empresas{display:flex;flex-direction:column;justify-content:center;gap:calc(var(--vao)*2)}
@@ -105,6 +110,15 @@ h1{font-size:clamp(28px,min(3.9vw,7.4svh),60px);line-height:1.1}
 .metade img{position:absolute;z-index:-2;inset:0 0 auto;width:100%;height:68%;object-fit:cover;object-position:50% 30%;mix-blend-mode:lighten;scale:1.06;transition:scale 1.4s var(--ease)}
 .metade::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(transparent 16%,var(--cartao) 62%)}
 .metade:hover img{scale:1}
+/* Orbi do Cáliber OS */
+.orbi{position:absolute;z-index:-2;left:50%;top:-1%;height:74%;aspect-ratio:1;translate:-50% 0;visibility:hidden;filter:drop-shadow(0 0 14px rgba(255,248,232,.16))}
+.com-orbi{background:radial-gradient(70% 60% at 50% 34%,#26231d,#0D0C0A 72%)}
+.com-orbi .orbi{visibility:visible}
+.com-orbi>img{display:none}
+.com-orbi::after{background:linear-gradient(transparent 44%,rgba(13,12,10,.93) 72%)}
+/* foto com degradê para o texto aparecer */
+.foto img{height:84%;object-position:40% 30%;mix-blend-mode:normal;opacity:.95}
+.foto::after{background:linear-gradient(rgba(13,11,8,.12),rgba(13,11,8,.3) 26%,rgba(13,11,8,.9) 56%,#0D0B08 80%)}
 .metade>div{display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--vao)*.8);max-width:32em}
 .metade h2{font-size:clamp(22px,min(2.1vw,4.4svh),32px)}
 .metade p{font-size:clamp(13px,min(1.05vw,2svh),15px)}
@@ -147,7 +161,7 @@ h1{font-size:clamp(28px,min(3.9vw,7.4svh),60px);line-height:1.1}
 /* ---- 7. contato e rodapé */
 #contato{display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding-top:var(--topo);padding-bottom:calc(var(--vao)*2);background:linear-gradient(#17110A,#0E0B07)}
 .chamada{display:flex;align-items:center;justify-content:space-between;gap:28px;margin:0 calc(var(--lado)*-1);padding:calc(var(--vao)*1.7) var(--lado);background:#0A0806;border-block:1px solid rgba(217,178,99,.35)}
-.botao.cheio{background:#25D366;color:#06210F;min-height:52px;padding-left:26px;font-size:15px}
+.botao.cheio{background:#1BA850;color:#fff;min-height:52px;padding-left:26px;font-size:15px}
 .botao.cheio i{background-color:#fff}
 .colunas{display:grid;grid-template-columns:1.25fr 1fr 1.15fr .9fr auto;gap:clamp(20px,3vw,48px);align-content:center}
 .colunas .marca{font-size:21px;line-height:1.12;gap:14px;align-self:start;margin:0}
@@ -166,9 +180,6 @@ h1{font-size:clamp(28px,min(3.9vw,7.4svh),60px);line-height:1.1}
 /* ---- telas brancas, alternadas com as escuras */
 .clara{background:#fff;color:#17130C}
 .clara p{color:#5F584C}
-#numeros .numeros div{background-color:#F4F1EB}
-#numeros .numeros dt{color:#5F584C}
-#numeros .numeros .ativo dt{color:#3B2A0E}
 #plataforma .metade{color:var(--marfim)}
 #plataforma .metade p{color:#B5AC9D}
 #plataforma .metade .lema{color:var(--marfim)}
@@ -191,8 +202,9 @@ h1{font-size:clamp(28px,min(3.9vw,7.4svh),60px);line-height:1.1}
 .js .surge{opacity:0;transition:opacity .9s .4s}
 .js #inicio .surge{transition-delay:.9s}
 .js .on .surge{opacity:1}
-.js .numeros div{clip-path:inset(100% 0 0 round var(--raio));transition:clip-path .9s var(--ease) calc(var(--i,0)*.1s),background-size .6s var(--ease),color .3s}
-.js .on .numeros div{clip-path:inset(0 round var(--raio))}
+.numeros div{transition:transform .45s cubic-bezier(.2,.75,.2,1),box-shadow .45s,clip-path .9s var(--ease) calc(var(--i,0)*.1s)}
+.js .numeros div{clip-path:inset(100% 0 0 round 28px)}
+.js .on .numeros div{clip-path:inset(-70px round 28px)}
 .js .paineis article{opacity:0;transition:flex .8s var(--ease),opacity .8s calc(var(--i,0)*.1s)}
 .js .on .paineis article{opacity:1}
 .js .ligas path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s 2.9s var(--ease)}
@@ -253,6 +265,10 @@ h1{font-size:clamp(28px,min(3.9vw,7.4svh),60px);line-height:1.1}
   .metade{padding:clamp(16px,2.4svh,34px)}
   .metade img{height:56%}
   .metade::after{background:linear-gradient(transparent,var(--cartao) 54%)}
+  .orbi{height:78%;top:-8%;left:auto;right:-6%;translate:0 0}
+  .com-orbi::after{background:linear-gradient(transparent 26%,rgba(13,12,10,.92) 62%)}
+  .foto img{height:78%;object-position:30% 20%}
+  .foto::after{background:linear-gradient(rgba(13,11,8,.12),rgba(13,11,8,.8) 38%,#0D0B08 74%)}
   .metade h2{font-size:clamp(20px,min(5.6vw,3.2svh),36px)}
   .metade p{font-size:clamp(13px,min(3.6vw,1.8svh),17px);line-height:1.5}
   .metade>div{gap:calc(var(--vao)*.6)}

@@ -35,10 +35,11 @@
   topo();
 
   // ---- contagem dos números
-  const contar = el => {
-    const fim = +el.textContent, inicio = performance.now();
+  const contar = (el, dura = 1500) => {
+    const fim = +(el.dataset.fim ??= el.textContent), inicio = performance.now(), vez = el.vez = {};
     const passo = t => {
-      const k = Math.min(1, (t - inicio) / 1500);
+      if (el.vez !== vez) return;
+      const k = Math.min(1, (t - inicio) / dura);
       el.textContent = Math.round(fim * (1 - (1 - k) ** 4));
       if (k < 1) requestAnimationFrame(passo);
     };
@@ -109,7 +110,7 @@
     if (!isIntersecting) return;
     if (target.classList.contains('on')) return;
     target.classList.add('on');
-    if (!calmo) $$('[data-conta]', target).forEach(contar);
+    if (!calmo) $$('[data-conta]', target).forEach(el => contar(el));
   }), { threshold: .3 });
   telas.forEach(t => observador.observe(t));
 
@@ -199,9 +200,23 @@
     });
   });
 
-  // ---- números: o cartão sob o cursor fica dourado
-  const numeros = $$('.numeros div');
-  numeros.forEach(n => n.addEventListener('pointerenter', () => numeros.forEach(o => o.classList.toggle('ativo', o === n))));
+  // ---- números: inclinação, luz no cursor e recontagem
+  $$('.numeros div').forEach(n => {
+    const entrar = () => { n.classList.add('ativo'); if (!calmo) contar($('[data-conta]', n), 800); };
+    n.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') entrar(); });
+    n.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const r = n.parentElement.getBoundingClientRect(), l = n.offsetLeft - n.parentElement.offsetLeft, a = n.offsetTop - n.parentElement.offsetTop;
+      const x = e.clientX - r.left - l, y = e.clientY - r.top - a;
+      n.style.setProperty('--mx', x + 'px'); n.style.setProperty('--my', y + 'px');
+      if (calmo) return;
+      n.style.setProperty('--ry', (x / n.offsetWidth - .5) * 16 + 'deg');
+      n.style.setProperty('--rx', (.5 - y / n.offsetHeight) * 14 + 'deg');
+    });
+    n.addEventListener('pointerleave', () => n.classList.remove('ativo'));
+    // no toque: um tique faz o efeito e volta
+    n.addEventListener('click', () => { if (n.classList.contains('ativo')) return; entrar(); setTimeout(() => n.classList.remove('ativo'), 1300); });
+  });
 
   // ---- painéis das empresas
   const paineis = $$('.paineis article');
